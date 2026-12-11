@@ -1,12 +1,12 @@
 # LegacyForge
 
-LegacyForge is an independent metadata repository for legacy Minecraft Forge releases. It discovers, normalizes, validates, and publishes machine-readable metadata for Forge versions targeting Minecraft releases older than 1.8.
+LegacyForge es un repositorio independiente de metadatos para versiones antiguas de Minecraft Forge. Descubre, normaliza, valida y publica metadatos legibles por máquina para versiones de Forge destinadas a versiones de Minecraft anteriores a 1.8.
 
-The repository does not implement launcher behavior. It does not download Minecraft, install Forge, patch JAR files, or launch the game. Its only responsibility is producing deterministic metadata that any launcher or tool can consume.
+El repositorio no implementa comportamiento de launcher. No descarga Minecraft, no instala Forge, no modifica archivos JAR y no inicia el juego. Su única responsabilidad es producir metadatos deterministas que cualquier launcher o herramienta pueda consumir.
 
-## Scope
+## Alcance
 
-Supported Minecraft releases:
+Versiones de Minecraft soportadas:
 
 - 1.1
 - 1.2.x
@@ -16,45 +16,45 @@ Supported Minecraft releases:
 - 1.6.x
 - 1.7.x
 
-Minecraft 1.8 and newer releases are intentionally excluded. Pre-release Minecraft versions are excluded. Forge versions are discovered from the official Forge Maven/version listings, so old builds, branch builds, and builds whose target Minecraft release differs from the artifact name are represented when verifiable.
+Minecraft 1.8 y versiones posteriores quedan excluidas intencionalmente. Las versiones preliminares de Minecraft también quedan excluidas. Las versiones de Forge se descubren desde los listados oficiales de versiones/Maven de Forge, por lo que las compilaciones antiguas, las compilaciones de rama y las compilaciones cuya versión objetivo de Minecraft difiere del nombre del artefacto se representan cuando resulta verificable.
 
-The current generated index contains 1,115 published Forge builds and 6 discovered builds that cannot be published safely:
+El índice generado actualmente contiene 1.115 compilaciones publicadas de Forge y 6 compilaciones descubiertas que no pueden publicarse de forma segura:
 
-| Build | Status | Reason |
+| Compilación | Estado | Motivo |
 | --- | --- | --- |
-| 1.6.1-8.9.0.749 | incomplete | The universal archive is library-only; no official launch metadata exists |
-| 1.6.1-8.9.0.751 | incomplete | The universal archive is library-only; no official launch metadata exists |
-| 1.6.4-9.11.1.960 | artifact-missing | No universal or client artifact is available |
-| 1.6.4-9.11.1.961 | artifact-missing | No universal or client artifact is available |
-| 1.6.4-9.11.1.963 | artifact-missing | No universal or client artifact is available |
-| 1.6.4-9.11.1.964 | artifact-missing | No universal or client artifact is available |
+| 1.6.1-8.9.0.749 | incomplete | El archivo universal solo contiene librerías; no existe metadatos de lanzamiento oficiales |
+| 1.6.1-8.9.0.751 | incomplete | El archivo universal solo contiene librerías; no existe metadatos de lanzamiento oficiales |
+| 1.6.4-9.11.1.960 | artifact-missing | No hay artefacto universal ni de cliente disponible |
+| 1.6.4-9.11.1.961 | artifact-missing | No hay artefacto universal ni de cliente disponible |
+| 1.6.4-9.11.1.963 | artifact-missing | No hay artefacto universal ni de cliente disponible |
+| 1.6.4-9.11.1.964 | artifact-missing | No hay artefacto universal ni de cliente disponible |
 
-These builds remain visible in the component index under `discovered` so consumers can distinguish "not published" from "does not exist upstream".
+Estas compilaciones permanecen visibles en el índice del componente dentro de `discovered`, de modo que los consumidores puedan distinguir entre "no publicado" y "no existe en upstream".
 
-## Repository layout
+## Estructura del repositorio
 
 ```text
 LegacyForge/
-├── .github/workflows/     Validation, update, and static deployment workflows
-├── generator/legacyforge/ Metadata generator and validator (Python, standard library)
-├── upstream/              Pinned upstream source locations
-├── overrides/             Declarative corrections and historical FML library data
-├── schemas/               Versioned JSON schemas
-├── meta/                  Generated static metadata
+├── .github/workflows/     Workflows de validación, actualización y despliegue estático
+├── generator/legacyforge/ Generador y validador de metadatos (Python, biblioteca estándar)
+├── upstream/              Ubicaciones fijadas de las fuentes upstream
+├── overrides/             Correcciones declarativas y datos históricos de librerías FML
+├── schemas/               Esquemas JSON versionados
+├── meta/                  Metadatos estáticos generados
 │   ├── index.json
 │   └── net.minecraftforge/
 │       ├── index.json
 │       └── versions/
-├── tests/                 Unit tests, repository validation, and real fixtures
+├── tests/                 Pruebas unitarias, validación del repositorio y fixtures reales
 ├── LICENSE
 └── README.md
 ```
 
-The generated cache is not committed. It lives in `.cache/` and is ignored by Git.
+La caché generada no se versiona. Se almacena en `.cache/` y Git la ignora.
 
-## Metadata model
+## Modelo de metadatos
 
-The global index lists components. The Forge component index lists every published build and every discovered build. Manifests are addressed by their full Maven version so that branch builds and Minecraft-version collisions have stable paths.
+El índice global enumera los componentes. El índice del componente Forge enumera cada compilación publicada y cada compilación descubierta. Los manifiestos se identifican por su versión Maven completa, de modo que las compilaciones de rama y las colisiones entre versiones de Minecraft tengan rutas estables.
 
 ```text
 meta/index.json
@@ -62,7 +62,7 @@ meta/net.minecraftforge/index.json
 meta/net.minecraftforge/versions/<mavenVersion>.json
 ```
 
-Example manifest fields:
+Campos de ejemplo de un manifiesto:
 
 - `formatVersion`, `uid`, `name`, `version`, `mavenVersion`, `branch`
 - `minecraft`, `releaseTime`, `installMethod`
@@ -74,12 +74,12 @@ Example manifest fields:
 - `compatibility`
 - `provenance`
 
-Install methods:
+Métodos de instalación:
 
-- `installer`: an upstream installer and `install_profile.json` provide the launch profile and Forge universal library.
-- `jar-mod`: the Forge archive is merged into the vanilla client JAR. This covers the pre-installer era and Forge 1.5.2. When an official install profile exists, its launch fields and libraries are still used; the broken main Forge library coordinate is replaced by the actual jar mod.
+- `installer`: un instalador upstream y `install_profile.json` proporcionan el perfil de lanzamiento y la librería universal de Forge.
+- `jar-mod`: el archivo de Forge se combina con el JAR del cliente vanilla. Esto cubre la era anterior a los instaladores y Forge 1.5.2. Cuando existe un perfil de instalación oficial, sus campos de lanzamiento y librerías se siguen utilizando; la coordenada rota de la librería principal de Forge se sustituye por el jar mod real.
 
-Jar mods carry explicit application metadata instead of executable instructions:
+Los jar mods incluyen metadatos explícitos de aplicación en lugar de instrucciones ejecutables:
 
 ```json
 {
@@ -92,21 +92,21 @@ Jar mods carry explicit application metadata instead of executable instructions:
 }
 ```
 
-The metadata never contains shell commands, scripts, processors, or executable code.
+Los metadatos nunca contienen comandos de shell, scripts, procesadores ni código ejecutable.
 
-The component index also records for every published manifest:
+El índice del componente también registra, para cada manifiesto publicado:
 
 - `path`
 - `size`
-- `sha256` of the manifest itself
-- `recommended` and `latest` flags derived from official Forge promotions
-- `compatibility.metadata` and `compatibility.launchTested`
+- `sha256` del propio manifiesto
+- indicadores `recommended` y `latest` derivados de las promociones oficiales de Forge
+- `compatibility.metadata` y `compatibility.launchTested`
 
-`compatibility.launchTested` is `false` unless a build has been verified by an external test. Generating a valid manifest is not treated as proof of effective compatibility.
+`compatibility.launchTested` vale `false` salvo que una compilación haya sido verificada mediante una prueba externa. Generar un manifiesto válido no se considera prueba de compatibilidad efectiva.
 
-## Upstream sources
+## Fuentes upstream
 
-Pinned source locations are recorded in `upstream/sources.json`:
+Las ubicaciones fijadas de las fuentes se registran en `upstream/sources.json`:
 
 - `https://files.minecraftforge.net/net/minecraftforge/forge/maven-metadata.json`
 - `https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json`
@@ -115,100 +115,100 @@ Pinned source locations are recorded in `upstream/sources.json`:
 - `https://maven.minecraftforge.net/`
 - `https://libraries.minecraft.net/`
 
-Historical FML runtime artifacts are recorded in `overrides/fml/libraries.json`. Most are available from official Maven repositories. A few historical artifacts are only available from the Prism Launcher FML mirror because their original Forge hosts no longer exist. Each entry records its upstream URL, expected SHA-1, and source. The generator downloads and verifies every FML artifact before publishing a manifest that references it.
+Los artefactos históricos de tiempo de ejecución de FML se registran en `overrides/fml/libraries.json`. La mayoría está disponible en repositorios Maven oficiales. Algunos artefactos históricos solo están disponibles en el espejo FML de Prism Launcher porque sus hosts originales de Forge ya no existen. Cada entrada registra su URL upstream, el SHA-1 esperado y su procedencia. El generador descarga y verifica cada artefacto FML antes de publicar un manifiesto que lo referencie.
 
-Provenance entries distinguish:
+Las entradas de procedencia distinguen:
 
-- `upstream`: data or artifacts taken directly from an upstream source
-- `derived`: normalized data computed from an upstream artifact, such as ZIP timestamps
-- `historical`: legacy FML artifacts recovered from a historical mirror
+- `upstream`: datos o artefactos tomados directamente de una fuente upstream
+- `derived`: datos normalizados calculados a partir de un artefacto upstream, como las marcas de tiempo de un ZIP
+- `historical`: artefactos FML antiguos recuperados desde un espejo histórico
 
-No artifact URL, checksum, dependency, or compatibility claim is invented.
+No se inventa ninguna URL de artefacto, checksum, dependencia ni afirmación de compatibilidad.
 
 ## Overrides
 
-Version-specific corrections live in `overrides/*.json`. Each correction requires:
+Las correcciones específicas de versión viven en `overrides/*.json`. Cada corrección requiere:
 
-- a unique `id`
-- one or more exact Maven versions
-- an operation
-- a `reason`
-- a verifiable `source`
+- un `id` único
+- una o varias versiones Maven exactas
+- una operación
+- un `reason`
+- una `source` verificable
 
-Supported operations include `set`, `remove`, `append`, `addLibraries`, `removeLibraries`, `replaceLibraries`, `addJarMods`, `removeJarMods`, and `setMinecraft`.
+Las operaciones soportadas incluyen `set`, `remove`, `append`, `addLibraries`, `removeLibraries`, `replaceLibraries`, `addJarMods`, `removeJarMods` y `setMinecraft`.
 
-The current correction maps Forge builds `4.0.0.172` through `4.0.0.187` to Minecraft 1.3.1. The build `4.0.0.188` changelog states that it is the first build updated to Minecraft 1.3.2, so the earlier builds are corrected from the upstream grouping under 1.3.2.
+La corrección actual asigna las compilaciones de Forge `4.0.0.172` a `4.0.0.187` a Minecraft 1.3.1. El changelog de la compilación `4.0.0.188` indica que es la primera actualizada a Minecraft 1.3.2, por lo que las compilaciones anteriores se corrigen respecto a la agrupación upstream bajo 1.3.2.
 
-Overrides are data, not generator exceptions. Adding a new correction should not require editing Python code.
+Los overrides son datos, no excepciones del generador. Añadir una nueva corrección no debería requerir editar código Python.
 
-## Generation
+## Generación
 
-Requirements: Python 3.12 or newer. The generator uses only the Python standard library.
+Requisitos: Python 3.12 o superior. El generador usa únicamente la biblioteca estándar de Python.
 
 ```bash
 PYTHONPATH=generator python -m legacyforge generate --jobs 8
 ```
 
-Useful options:
+Opciones útiles:
 
 ```text
---meta <directory>               Output directory (default: meta)
---cache <directory>              HTTP/ZIP cache (default: .cache)
---jobs <count>                   Concurrent download workers
---only <maven-or-short-version>  Process selected versions for diagnostics
---dry-run                        Build metadata without writing it
---accept-artifact-changes        Allow a registered artifact hash to change
---accept-removals                Allow an existing manifest to be removed
+--meta <directory>               Directorio de salida (por defecto: meta)
+--cache <directory>              Caché HTTP/ZIP (por defecto: .cache)
+--jobs <count>                   Trabajadores concurrentes de descarga
+--only <maven-or-short-version>  Procesa versiones seleccionadas para diagnóstico
+--dry-run                        Genera metadatos sin escribirlos
+--accept-artifact-changes        Permite cambiar el hash de un artefacto registrado
+--accept-removals                Permite eliminar un manifiesto existente
 ```
 
-The generator:
+El generador:
 
-1. Discovers all in-scope Forge versions.
-2. Reads available classifiers for each build.
-3. Reads installer profiles directly from remote ZIP central directories with HTTP range requests, without executing installers.
-4. Reads legacy ZIP timestamps and META-INF information without downloading whole archives.
-5. Normalizes libraries, launch fields, tweakers, Java metadata, and FML dependencies.
-6. Applies declarative overrides.
-7. Detects changed or removed artifact hashes before writing.
-8. Writes only files whose content changed.
-9. Validates the complete repository.
+1. Descubre todas las versiones de Forge dentro del alcance.
+2. Lee los clasificadores disponibles para cada compilación.
+3. Lee los perfiles de instalación directamente desde los directorios centrales de ZIP remotos mediante peticiones HTTP por rangos, sin ejecutar instaladores.
+4. Lee marcas de tiempo de ZIP legacy e información de META-INF sin descargar archivos completos.
+5. Normaliza librerías, campos de lanzamiento, tweakers, metadatos de Java y dependencias FML.
+6. Aplica overrides declarativos.
+7. Detecta hashes de artefactos modificados o eliminados antes de escribir.
+8. Escribe únicamente los archivos cuyo contenido cambió.
+9. Valida el repositorio completo.
 
-Artifact sidecar SHA-1 checksums are refreshed on every update. When no sidecar exists, the artifact is downloaded within a bounded size limit and its SHA-1 and SHA-256 are computed. Downloads and decompressed members are size-limited. Remote ZIP reads enforce CRC checks and reject unsupported or malformed archives.
+Los checksums SHA-1 de los sidecars de artefactos se refrescan en cada actualización. Cuando no existe sidecar, el artefacto se descarga con un límite de tamaño y se calculan su SHA-1 y SHA-256. Las descargas y los miembros descomprimidos tienen límites de tamaño. La lectura de ZIP remotos aplica comprobaciones CRC y rechaza archivos no soportados o malformados.
 
-## Validation
+## Validación
 
 ```bash
 PYTHONPATH=generator python -m legacyforge validate
 ```
 
-Validation checks:
+La validación comprueba:
 
-- JSON schemas for the global index, component index, and manifests
-- deterministic serialization of every JSON file
-- index/manifest hashes and sizes
-- duplicate component versions
-- manifest references and orphan manifests
-- Minecraft version scope
-- required fields and dependency consistency
-- HTTPS-only URLs
-- checksum formats
-- install-method consistency
-- provenance presence
-- discovered versions and collisions
+- esquemas JSON del índice global, el índice del componente y los manifiestos
+- serialización determinista de cada archivo JSON
+- hashes y tamaños de índices/manifiestos
+- versiones duplicadas de componentes
+- referencias entre manifiestos y manifiestos huérfanos
+- alcance de versiones de Minecraft
+- campos obligatorios y consistencia de dependencias
+- URLs exclusivamente HTTPS
+- formatos de checksums
+- consistencia del método de instalación
+- presencia de procedencia
+- versiones descubiertas y colisiones
 
-Invalid metadata is not published by the deployment workflow.
+El workflow de despliegue no publica metadatos inválidos.
 
-## Tests
+## Pruebas
 
 ```bash
 PYTHONPATH=generator python -m unittest discover -s tests -v
 ```
 
-Tests cover historical version formats, installer profiles from Forge 1.5.2 and 1.7.10, the early 1.3.1/1.3.2 distinction, overrides, index checksums, schema validation, remote ZIP parsing, artifact hash change detection, and validation of the committed metadata.
+Las pruebas cubren formatos históricos de versiones, perfiles de instalación de Forge 1.5.2 y 1.7.10, la distinción temprana entre 1.3.1 y 1.3.2, overrides, checksums de índices, validación de esquemas, análisis de ZIP remotos, detección de cambios de hash de artefactos y validación de los metadatos versionados.
 
-## Static distribution
+## Distribución estática
 
-Metadata is distributed as static JSON. No backend or dynamic API is required.
+Los metadatos se distribuyen como JSON estático. No se requiere backend ni API dinámica.
 
 GitHub Raw:
 
@@ -218,7 +218,7 @@ https://raw.githubusercontent.com/CubicLauncherDevs/LegacyForge/main/meta/net.mi
 https://raw.githubusercontent.com/CubicLauncherDevs/LegacyForge/main/meta/net.minecraftforge/versions/<mavenVersion>.json
 ```
 
-GitHub Pages, when enabled for this repository:
+GitHub Pages, cuando está habilitado para este repositorio:
 
 ```text
 https://cubiclauncherdevs.github.io/LegacyForge/index.json
@@ -226,34 +226,34 @@ https://cubiclauncherdevs.github.io/LegacyForge/net.minecraftforge/index.json
 https://cubiclauncherdevs.github.io/LegacyForge/net.minecraftforge/versions/<mavenVersion>.json
 ```
 
-The `pages.yml` workflow deploys only `meta/` from `main`, after validation. All paths are stable and cache-friendly.
+El workflow `pages.yml` despliega únicamente `meta/` desde `main`, después de la validación. Todas las rutas son estables y aptas para caché.
 
-## Automation
+## Automatización
 
-- `validate.yml` runs on pull requests and pushes to `main`. It validates schemas, references, checksums, determinism, and unit tests.
-- `update.yml` runs weekly and on demand. It regenerates metadata, validates it, and opens a pull request only when files changed. Unexpected artifact hash changes or manifest removals fail the job instead of silently publishing new hashes.
-- `pages.yml` publishes validated metadata from `main` to GitHub Pages.
+- `validate.yml` se ejecuta en pull requests y en pushes a `main`. Valida esquemas, referencias, checksums, determinismo y pruebas unitarias.
+- `update.yml` se ejecuta semanalmente y bajo demanda. Regenera metadatos, los valida y abre un pull request solo cuando hay archivos modificados. Los cambios inesperados de hash de artefactos o las eliminaciones de manifiestos hacen fallar el trabajo en lugar de publicar nuevos hashes silenciosamente.
+- `pages.yml` publica en GitHub Pages los metadatos validados desde `main`.
 
-## Historical notes and limitations
+## Notas históricas y limitaciones
 
-- Forge 1.5.2 has an official installer, but its install profile references a Forge artifact that is not published. LegacyForge represents it as a jar mod and uses the official profile only for launch fields and libraries.
-- Forge builds for Minecraft 1.3 through 1.5.1 use a pre-LaunchWrapper FML relaunch mechanism. No official `mainClass` or tweak class is present in those artifacts, so LegacyForge does not invent one. Those manifests publish jar mods and verified FML libraries only.
-- Forge 1.6.1 builds `8.9.0.749` and `8.9.0.751` contain library-style universal archives without an official install profile. They remain unpublished until a verifiable launch profile is found.
-- Four Forge 1.6.4 builds have sidecars but no published universal or client artifact. They remain in `discovered`.
-- Java metadata is included only when Mojang's version manifest provides it. Older releases without that field omit it rather than guessing.
-- Historical FML checksums come from the historical artifacts themselves. Where an official Maven copy differs from the historical FML build (for example `asm-all-4.0`), the verified historical mirror is used.
-- Effective in-game compatibility has not been tested for every build. `launchTested` remains `false`.
+- Forge 1.5.2 tiene un instalador oficial, pero su perfil de instalación referencia un artefacto de Forge que no está publicado. LegacyForge lo representa como jar mod y usa el perfil oficial solo para los campos de lanzamiento y las librerías.
+- Las compilaciones de Forge para Minecraft 1.3 a 1.5.1 usan un mecanismo de relanzamiento FML anterior a LaunchWrapper. No existe un `mainClass` ni una clase tweak oficial en esos artefactos, por lo que LegacyForge no los inventa. Esos manifiestos publican únicamente jar mods y librerías FML verificadas.
+- Las compilaciones de Forge 1.6.1 `8.9.0.749` y `8.9.0.751` contienen archivos universales de tipo librería sin un perfil de instalación oficial. Permanecen sin publicar hasta que se encuentre un perfil de lanzamiento verificable.
+- Cuatro compilaciones de Forge 1.6.4 tienen sidecars pero no tienen artefacto universal ni de cliente publicado. Permanecen en `discovered`.
+- Los metadatos de Java se incluyen solo cuando el manifiesto de versiones de Mojang los proporciona. Las versiones antiguas sin ese campo lo omiten en lugar de adivinarlo.
+- Los checksums históricos de FML provienen de los propios artefactos históricos. Cuando una copia oficial de Maven difiere de la compilación histórica de FML (por ejemplo, `asm-all-4.0`), se usa el espejo histórico verificado.
+- No se ha probado la compatibilidad efectiva en el juego para todas las compilaciones. `launchTested` permanece en `false`.
 
-## Contributing
+## Contribuir
 
-1. Add or update metadata by changing declarative overrides or the generator, not by hand-editing generated manifests.
-2. Every override must include a verifiable source and a clear reason.
-3. Run generation and validation.
-4. Run the test suite.
-5. Open a pull request describing the correction and its evidence.
+1. Añade o actualiza metadatos cambiando overrides declarativos o el generador, no editando a mano los manifiestos generados.
+2. Cada override debe incluir una fuente verificable y un motivo claro.
+3. Ejecuta la generación y la validación.
+4. Ejecuta la suite de pruebas.
+5. Abre un pull request describiendo la corrección y su evidencia.
 
-Do not edit files under `meta/` manually. They are generated artifacts.
+No edites manualmente los archivos bajo `meta/`. Son artefactos generados.
 
-## License
+## Licencia
 
-LegacyForge is licensed under GPL-3.0; see `LICENSE`. Upstream metadata, artifacts, and historical resources remain subject to their respective licenses and attributions. LegacyForge does not redistribute Minecraft files, Forge binaries, or other proprietary artifacts.
+LegacyForge está licenciado bajo GPL-3.0; consulta `LICENSE`. Los metadatos, artefactos y recursos históricos upstream siguen sujetos a sus respectivas licencias y atribuciones. LegacyForge no redistribuye archivos de Minecraft, binarios de Forge ni otros artefactos propietarios.
