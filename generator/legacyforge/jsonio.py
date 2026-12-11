@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from . import atomic
+
 
 def dump(value) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -9,8 +11,7 @@ def dump(value) -> str:
 def write_if_changed(path: Path, content: str) -> bool:
     if path.exists() and path.read_text(encoding="utf-8") == content:
         return False
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    atomic.write_bytes(path, content.encode("utf-8"))
     return True
 
 

@@ -10,6 +10,7 @@ CENTRAL = b"PK\x01\x02"
 LOCAL = b"PK\x03\x04"
 MAX_MEMBER_BYTES = 32 * 1024 * 1024
 MAX_ENTRIES = 100_000
+EOCD_SEARCH_BYTES = 128 * 1024
 
 
 class RemoteZipError(RuntimeError):
@@ -37,15 +38,16 @@ class ZipEntry:
 
 
 class RemoteZip:
-    def __init__(self, url: str, cache: Cache):
+    def __init__(self, url: str, cache: Cache, key: str | None = None):
         self.url = url
         self.cache = cache
+        self.key = key
         self.entries: dict[str, ZipEntry] = {}
         self.total_size = 0
         self._load_directory()
 
     def _load_directory(self) -> None:
-        tail, total = self.cache.get_tail(self.url)
+        tail, total = self.cache.get_tail(self.url, EOCD_SEARCH_BYTES, key=self.key)
         self.total_size = total
         eocd = _find_eocd(tail)
         if eocd is None:
@@ -55,7 +57,9 @@ class RemoteZip:
             raise RemoteZipError(f"{self.url}: ZIP64 archives are not supported")
         if count > MAX_ENTRIES:
             raise RemoteZipError(f"{self.url}: too many entries ({count})")
-        directory, _ = self.cache.get_range(self.url, cd_offset, cd_offset + cd_size - 1)
+        directory, _ = self.cache.get_range(
+            self.url, cd_offset, cd_offset + cd_size - 1, key=self.key
+        )
         self.entries = _parse_central_directory(directory, count)
         if not self.entries:
             raise RemoteZipError(f"{self.url}: empty central directory")
@@ -69,16 +73,30 @@ class RemoteZip:
             raise KeyError(name)
         if entry.uncompressed_size > limit:
             raise RemoteZipError(f"{self.url}:{name} is {entry.uncompressed_size} bytes")
-        header, _ = self.cache.get_range(self.url, entry.local_offset, entry.local_offset + 29)
+        header, _ = self.cache.get_range(
+            self.url, entry.local_offset, entry.local_offset + 29, key=self.key
+        )
         if header[:4] != LOCAL:
             raise RemoteZipError(f"{self.url}:{name}: invalid local header")
         name_length, extra_length = struct.unpack("<HH", header[26:30])
         data_offset = entry.local_offset + 30 + name_length + extra_length
-        data, _ = self.cache.get_range(self.url, data_offset, data_offset + entry.compressed_size - 1)
+        data, _ = self.cache.get_range(
+            self.url, data_offset, data_offset + entry.compressed_size - 1, key=self.key
+        )
         if entry.method == 0:
+            if len(data) > limit:
+                raise RemoteZipError(f"{self.url}:{name} exceeds {limit} bytes")
             content = data
         elif entry.method == 8:
-            content = zlib.decompress(data, -15)
+            decompressor = zlib.decompressobj(-15)
+            try:
+                content = decompressor.decompress(data, limit + 1)
+            except zlib.error as error:
+                raise RemoteZipError(f"{self.url}:{name}: invalid deflate data") from error
+            if len(content) > limit:
+                raise RemoteZipError(f"{self.url}:{name} exceeds {limit} uncompressed bytes")
+            if not decompressor.eof or decompressor.unconsumed_tail:
+                raise RemoteZipError(f"{self.url}:{name}: truncated or oversized deflate stream")
         else:
             raise RemoteZipError(f"{self.url}:{name}: unsupported compression method {entry.method}")
         if len(content) != entry.uncompressed_size:

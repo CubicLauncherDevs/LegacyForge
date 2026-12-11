@@ -1,3 +1,4 @@
+import dataclasses
 import io
 import sys
 import unittest
@@ -6,17 +7,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 
-from legacyforge.remotezip import RemoteZip
+from legacyforge.remotezip import RemoteZip, RemoteZipError
 
 
 class MemoryCache:
     def __init__(self, data: bytes):
         self.data = data
 
-    def get_tail(self, url: str, length: int = 64 * 1024):
+    def get_tail(self, url: str, length: int = 64 * 1024, *, key=None):
         return self.data[-length:], len(self.data)
 
-    def get_range(self, url: str, start: int, end: int):
+    def get_range(self, url: str, start: int, end: int, *, key=None):
         return self.data[start:end + 1], len(self.data)
 
 
@@ -51,6 +52,20 @@ class RemoteZipTests(unittest.TestCase):
     def test_missing_member(self):
         with self.assertRaises(KeyError):
             self.archive.read("missing")
+
+    def test_large_comment_is_found(self):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("readme.txt", "hello")
+            archive.comment = b"x" * 70000
+        archive = RemoteZip("https://example.invalid/commented.zip", MemoryCache(buffer.getvalue()))
+        self.assertEqual(archive.names(), ["readme.txt"])
+
+    def test_decompression_limit_cannot_be_bypassed_by_header(self):
+        name = "example/Data.class"
+        self.archive.entries[name] = dataclasses.replace(self.archive.entries[name], uncompressed_size=1)
+        with self.assertRaises(RemoteZipError):
+            self.archive.read(name, limit=1)
 
 
 if __name__ == "__main__":

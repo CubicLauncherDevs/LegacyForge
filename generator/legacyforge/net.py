@@ -5,6 +5,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from . import atomic
+
 USER_AGENT = "LegacyForge/1.0 (metadata generator; +https://github.com/CubicLauncherDevs/LegacyForge)"
 MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024
 MAX_PLAIN_BYTES = 4 * 1024 * 1024
@@ -52,8 +54,7 @@ class Cache:
         if path.exists() and not refresh:
             return path.read_bytes()
         data = fetch(url, max_bytes=max_bytes)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
+        atomic.write_bytes(path, data)
         return data
 
     def get_text(self, url: str, *, refresh: bool = False) -> str:
@@ -68,30 +69,30 @@ class Cache:
         except DownloadNotFound:
             return None
 
-    def get_range(self, url: str, start: int, end: int) -> tuple[bytes, int]:
-        path = self.path_for(url, f"#range:{start}-{end}")
+    def get_range(self, url: str, start: int, end: int, *, key: str | None = None) -> tuple[bytes, int]:
+        tag = key or ""
+        path = self.path_for(url, f"#range:{tag}:{start}-{end}")
         if path.exists():
             data = path.read_bytes()
             total = _read_total(path)
             if total is not None:
                 return data, total
         data, total = fetch_range(url, start, end)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-        path.with_suffix(".total").write_text(str(total), encoding="ascii")
+        atomic.write_bytes(path, data)
+        atomic.write_bytes(path.with_suffix(".total"), str(total).encode("ascii"))
         return data, total
 
-    def get_tail(self, url: str, length: int = 64 * 1024) -> tuple[bytes, int]:
-        path = self.path_for(url, f"#tail:{length}")
+    def get_tail(self, url: str, length: int = 64 * 1024, *, key: str | None = None) -> tuple[bytes, int]:
+        tag = key or ""
+        path = self.path_for(url, f"#tail:{tag}:{length}")
         if path.exists():
             data = path.read_bytes()
             total = _read_total(path)
             if total is not None:
                 return data, total
         data, total = fetch_range(url, None, length)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-        path.with_suffix(".total").write_text(str(total), encoding="ascii")
+        atomic.write_bytes(path, data)
+        atomic.write_bytes(path.with_suffix(".total"), str(total).encode("ascii"))
         return data, total
 
 
