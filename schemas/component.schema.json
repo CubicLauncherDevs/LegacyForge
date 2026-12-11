@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/CubicLauncherDevs/LegacyForge/main/schemas/component.schema.json",
+  "title": "LegacyForge component index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "uid", "name", "versions", "discovered"],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "uid": {
+      "const": "net.minecraftforge"
+    },
+    "name": {
+      "const": "Forge"
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "discovered": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/discovered"
+      }
+    }
+  },
+  "$defs": {
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadata", "launchTested"],
+      "properties": {
+        "metadata": {
+          "const": "complete"
+        },
+        "launchTested": {
+          "type": "boolean"
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "mavenVersion",
+        "minecraft",
+        "releaseTime",
+        "installMethod",
+        "recommended",
+        "latest",
+        "path",
+        "sha256",
+        "size",
+        "compatibility"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+)+$"
+        },
+        "mavenVersion": {
+          "type": "string",
+          "pattern": "^1\\.[0-9]+(?:\\.[0-9]+)?-[0-9A-Za-z._-]+$"
+        },
+        "minecraft": {
+          "type": "string",
+          "pattern": "^1\\.[0-7](?:\\.[0-9]+)?$"
+        },
+        "releaseTime": {
+          "$ref": "#/$defs/releaseTime"
+        },
+        "installMethod": {
+          "enum": ["installer", "jar-mod"]
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "latest": {
+          "type": "boolean"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^versions/[A-Za-z0-9._-]+\\.json$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "compatibility": {
+          "$ref": "#/$defs/compatibility"
+        }
+      }
+    },
+    "discovered": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "mavenVersion", "minecraft", "status", "reason"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+)+$"
+        },
+        "mavenVersion": {
+          "type": "string",
+          "pattern": "^1\\.[0-9]+(?:\\.[0-9]+)?-[0-9A-Za-z._-]+$"
+        },
+        "minecraft": {
+          "type": "string",
+          "pattern": "^1\\.[0-7](?:\\.[0-9]+)?$"
+        },
+        "status": {
+          "enum": ["artifact-missing", "incomplete", "error"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "releaseTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    }
+  }
+}

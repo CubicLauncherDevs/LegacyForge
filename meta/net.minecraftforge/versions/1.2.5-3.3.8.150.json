@@ -1,0 +1,57 @@
+{
+  "compatibility": {
+    "launchTested": false,
+    "metadata": "complete"
+  },
+  "formatVersion": 1,
+  "installMethod": "jar-mod",
+  "jarMods": [
+    {
+      "download": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.2.5-3.3.8.150/forge-1.2.5-3.3.8.150-client.zip",
+      "install": {
+        "duplicates": "replace",
+        "metaInf": "preserve"
+      },
+      "name": "net.minecraftforge:forge:1.2.5-3.3.8.150:client:zip",
+      "order": 0,
+      "sha1": "69992524b6dad50b7a1f134084d6723941600178",
+      "size": 834008,
+      "url": "https://maven.minecraftforge.net/"
+    }
+  ],
+  "java": {
+    "component": "jre-legacy",
+    "majorVersion": 8
+  },
+  "libraries": [],
+  "mavenVersion": "1.2.5-3.3.8.150",
+  "minecraft": "1.2.5",
+  "name": "Forge",
+  "provenance": {
+    "overrides": [],
+    "sources": [
+      {
+        "kind": "upstream",
+        "url": "https://files.minecraftforge.net/net/minecraftforge/forge/1.2.5-3.3.8.150/meta.json"
+      },
+      {
+        "kind": "upstream",
+        "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.2.5-3.3.8.150/forge-1.2.5-3.3.8.150-client.zip"
+      },
+      {
+        "kind": "derived",
+        "note": "releaseTime is the latest timestamp in the artifact ZIP (UTC)"
+      }
+    ]
+  },
+  "releaseTime": "2012-06-22T17:50:02+00:00",
+  "requires": [
+    {
+      "equals": "1.2.5",
+      "uid": "net.minecraft"
+    }
+  ],
+  "tweakers": [],
+  "uid": "net.minecraftforge",
+  "version": "3.3.8.150"
+}

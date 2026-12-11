@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/CubicLauncherDevs/LegacyForge/main/schemas/manifest.schema.json",
+  "title": "LegacyForge Forge component manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "uid",
+    "name",
+    "version",
+    "mavenVersion",
+    "minecraft",
+    "releaseTime",
+    "installMethod",
+    "requires",
+    "tweakers",
+    "libraries",
+    "provenance",
+    "compatibility"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "uid": {
+      "const": "net.minecraftforge"
+    },
+    "name": {
+      "const": "Forge"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:\\.[0-9]+)+$"
+    },
+    "mavenVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+(?:\\.[0-9]+)?-[0-9A-Za-z._-]+$"
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minecraft": {
+      "type": "string",
+      "pattern": "^1\\.[0-7](?:\\.[0-9]+)?$"
+    },
+    "releaseTime": {
+      "$ref": "#/$defs/releaseTime"
+    },
+    "installMethod": {
+      "enum": ["installer", "jar-mod"]
+    },
+    "requires": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["uid", "equals"],
+        "properties": {
+          "uid": {
+            "const": "net.minecraft"
+          },
+          "equals": {
+            "type": "string",
+            "pattern": "^1\\.[0-7](?:\\.[0-9]+)?$"
+          }
+        }
+      }
+    },
+    "mainClass": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tweakers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*(?:\\.[A-Za-z_$][A-Za-z0-9_$]*)+$"
+      }
+    },
+    "minecraftArguments": {
+      "type": "string"
+    },
+    "jvmArguments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minimumLauncherVersion": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inheritsFrom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "string",
+      "minLength": 1
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/library"
+      }
+    },
+    "fmlLibraries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/library"
+      }
+    },
+    "installer": {
+      "$ref": "#/$defs/installer"
+    },
+    "jarMods": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/jarMod"
+      }
+    },
+    "java": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["majorVersion"],
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "majorVersion": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadata", "launchTested"],
+      "properties": {
+        "metadata": {
+          "const": "complete"
+        },
+        "launchTested": {
+          "type": "boolean"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "overrides"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "releaseTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "sha1": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "library": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "download"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "download": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": ["forge", "fml"]
+        },
+        "sha1": {
+          "$ref": "#/$defs/sha1"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "installer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "download", "profile", "executable"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "download": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sha1": {
+          "$ref": "#/$defs/sha1"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "profile": {
+          "const": "install_profile.json"
+        },
+        "executable": {
+          "const": false
+        }
+      }
+    },
+    "jarMod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "download", "order", "install"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "download": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sha1": {
+          "$ref": "#/$defs/sha1"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "install": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metaInf", "duplicates"],
+          "properties": {
+            "metaInf": {
+              "enum": ["exclude", "preserve"]
+            },
+            "duplicates": {
+              "enum": ["replace", "skip"]
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["upstream", "derived", "historical"]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/CubicLauncherDevs/LegacyForge/main/schemas/index.schema.json",
+  "title": "LegacyForge global index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "components"],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["uid", "name", "index"],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "index": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+/index\\.json$"
+          }
+        }
+      }
+    }
+  }
+}

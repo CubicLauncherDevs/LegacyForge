@@ -1,0 +1,1 @@
+"""LegacyForge metadata generator."""

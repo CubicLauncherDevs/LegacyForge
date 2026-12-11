@@ -1,0 +1,100 @@
+{
+  "compatibility": {
+    "launchTested": false,
+    "metadata": "complete"
+  },
+  "formatVersion": 1,
+  "installMethod": "installer",
+  "installer": {
+    "download": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.0.1055/forge-1.7.2-10.12.0.1055-installer.jar",
+    "executable": false,
+    "name": "net.minecraftforge:forge:1.7.2-10.12.0.1055:installer",
+    "profile": "install_profile.json",
+    "sha1": "80dce7692dbd1460a5f33e3238e7b441e6b4c933",
+    "size": 3091448,
+    "url": "https://maven.minecraftforge.net/"
+  },
+  "java": {
+    "component": "jre-legacy",
+    "majorVersion": 8
+  },
+  "libraries": [
+    {
+      "download": "https://libraries.minecraft.net/net/minecraft/launchwrapper/1.9/launchwrapper-1.9.jar",
+      "name": "net.minecraft:launchwrapper:1.9",
+      "sha1": "116f2aad5b0c68353ebed66cd463517db6522f7e",
+      "url": "https://libraries.minecraft.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/org/ow2/asm/asm-all/4.1/asm-all-4.1.jar",
+      "name": "org.ow2.asm:asm-all:4.1",
+      "sha1": "054986e962b88d8660ae4566475658469595ef58",
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.10.2/scala-library-2.10.2.jar",
+      "name": "org.scala-lang:scala-library:2.10.2",
+      "sha1": "6ba65d12cd09d441083262d6f73d2257fec7c663",
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/org/scala-lang/scala-compiler/2.10.2/scala-compiler-2.10.2.jar",
+      "name": "org.scala-lang:scala-compiler:2.10.2",
+      "sha1": "64c8b1380cc53d6850823d6e4e7ae984aa44ef9c",
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://libraries.minecraft.net/lzma/lzma/0.0.1/lzma-0.0.1.jar",
+      "name": "lzma:lzma:0.0.1",
+      "sha1": "521616dc7487b42bef0e803bd2fa3faf668101d7",
+      "url": "https://libraries.minecraft.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.0.1055/forge-1.7.2-10.12.0.1055-universal.jar",
+      "name": "net.minecraftforge:forge:1.7.2-10.12.0.1055:universal",
+      "role": "forge",
+      "sha1": "087afc19ca0352b5c16c73e0f34bd3935d43b8b4",
+      "size": 2337251,
+      "url": "https://maven.minecraftforge.net/"
+    }
+  ],
+  "mainClass": "net.minecraft.launchwrapper.Launch",
+  "mavenVersion": "1.7.2-10.12.0.1055",
+  "minecraft": "1.7.2",
+  "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --uuid ${auth_uuid} --accessToken ${auth_access_token}",
+  "minimumLauncherVersion": 9,
+  "name": "Forge",
+  "provenance": {
+    "overrides": [],
+    "sources": [
+      {
+        "kind": "upstream",
+        "url": "https://files.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.0.1055/meta.json"
+      },
+      {
+        "kind": "upstream",
+        "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.0.1055/forge-1.7.2-10.12.0.1055-universal.jar"
+      },
+      {
+        "kind": "upstream",
+        "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.0.1055/forge-1.7.2-10.12.0.1055-installer.jar"
+      },
+      {
+        "kind": "upstream",
+        "note": "releaseTime from install_profile.json versionInfo.time"
+      }
+    ]
+  },
+  "releaseTime": "2014-04-06T19:36:24-04:00",
+  "requires": [
+    {
+      "equals": "1.7.2",
+      "uid": "net.minecraft"
+    }
+  ],
+  "tweakers": [
+    "cpw.mods.fml.common.launcher.FMLTweaker"
+  ],
+  "uid": "net.minecraftforge",
+  "version": "10.12.0.1055"
+}

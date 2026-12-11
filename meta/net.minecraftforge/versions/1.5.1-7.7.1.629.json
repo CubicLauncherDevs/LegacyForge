@@ -1,0 +1,129 @@
+{
+  "compatibility": {
+    "launchTested": false,
+    "metadata": "complete"
+  },
+  "fmlLibraries": [
+    {
+      "download": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/3.2-small/argo-3.2-small.jar",
+      "filename": "argo-small-3.2.jar",
+      "name": "net.sourceforge.argo:argo:3.2-small",
+      "role": "fml",
+      "sha1": "58912ea2858d168c50781f956fa5b59f0f7c6b51",
+      "sha256": "9a3d63f25122930933b901e5bff0567cc6a09c0de28ca3a05f84ca95a9d822c6",
+      "size": 91333,
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/com/google/guava/guava/14.0-rc3/guava-14.0-rc3.jar",
+      "filename": "guava-14.0-rc3.jar",
+      "name": "com.google.guava:guava:14.0-rc3",
+      "role": "fml",
+      "sha1": "931ae21fa8014c3ce686aaa621eae565fefb1a6a",
+      "sha256": "0c77cd986e6addd3a7a2daf8cdd0df76d28f21c1c3cc0d4d1c70855ab482b373",
+      "size": 2189140,
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/148/bcprov-jdk15on-148.jar",
+      "filename": "bcprov-jdk15on-148.jar",
+      "name": "org.bouncycastle:bcprov-jdk15on:148",
+      "role": "fml",
+      "sha1": "960dea7c9181ba0b17e8bab0c06a43f0a5f04e65",
+      "sha256": "804b7e2e3b9ac771dfd3b43de16666ac6008f8600f48f28ddc94e39a114e2288",
+      "size": 2318161,
+      "url": "https://maven.minecraftforge.net/"
+    },
+    {
+      "download": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.1.zip",
+      "filename": "deobfuscation_data_1.5.1.zip",
+      "name": "deobfuscation_data_1.5.1.zip",
+      "role": "fml",
+      "sha1": "22e221a0d89516c1f721d6cab056a7e37471d0a6",
+      "sha256": "4c3b840f36846e94b3d40d44595849cd605a1a96b96cd4fa9d8ab58ded2b6a4a",
+      "size": 200886,
+      "url": "https://files.prismlauncher.org/fmllibs/"
+    },
+    {
+      "download": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.10.0-custom/scala-library-2.10.0-custom.jar",
+      "filename": "scala-library.jar",
+      "name": "org.scala-lang:scala-library:2.10.0-custom",
+      "role": "fml",
+      "sha1": "458d046151ad179c85429ed7420ffb1eaf6ddf85",
+      "sha256": "b616fa1b3c22c66b50cb6ca28dff6c6341f2ac1cba170ebaa0a7b5d09c220af8",
+      "size": 7114640,
+      "url": "https://maven.minecraftforge.net/"
+    }
+  ],
+  "formatVersion": 1,
+  "installMethod": "jar-mod",
+  "jarMods": [
+    {
+      "download": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.5.1-7.7.1.629/forge-1.5.1-7.7.1.629-universal.zip",
+      "install": {
+        "duplicates": "replace",
+        "metaInf": "exclude"
+      },
+      "name": "net.minecraftforge:forge:1.5.1-7.7.1.629:universal:zip",
+      "order": 0,
+      "sha1": "d3aa64bfdacbda1048ccaa9f5238f1f541528ad4",
+      "size": 1845744,
+      "url": "https://maven.minecraftforge.net/"
+    }
+  ],
+  "java": {
+    "component": "jre-legacy",
+    "majorVersion": 8
+  },
+  "libraries": [],
+  "mavenVersion": "1.5.1-7.7.1.629",
+  "minecraft": "1.5.1",
+  "name": "Forge",
+  "provenance": {
+    "overrides": [],
+    "sources": [
+      {
+        "kind": "upstream",
+        "url": "https://files.minecraftforge.net/net/minecraftforge/forge/1.5.1-7.7.1.629/meta.json"
+      },
+      {
+        "kind": "upstream",
+        "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.5.1-7.7.1.629/forge-1.5.1-7.7.1.629-universal.zip"
+      },
+      {
+        "kind": "derived",
+        "note": "releaseTime is the latest timestamp in the artifact ZIP (UTC)"
+      },
+      {
+        "kind": "historical",
+        "url": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/3.2-small/argo-3.2-small.jar"
+      },
+      {
+        "kind": "historical",
+        "url": "https://maven.minecraftforge.net/com/google/guava/guava/14.0-rc3/guava-14.0-rc3.jar"
+      },
+      {
+        "kind": "historical",
+        "url": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/148/bcprov-jdk15on-148.jar"
+      },
+      {
+        "kind": "historical",
+        "url": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.1.zip"
+      },
+      {
+        "kind": "historical",
+        "url": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.10.0-custom/scala-library-2.10.0-custom.jar"
+      }
+    ]
+  },
+  "releaseTime": "2013-04-03T05:16:26+00:00",
+  "requires": [
+    {
+      "equals": "1.5.1",
+      "uid": "net.minecraft"
+    }
+  ],
+  "tweakers": [],
+  "uid": "net.minecraftforge",
+  "version": "7.7.1.629"
+}

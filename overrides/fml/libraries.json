@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "libraries": {
+    "argo-2.25": {
+      "name": "net.sourceforge.argo:argo:2.25",
+      "filename": "argo-2.25.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/2.25/argo-2.25.jar",
+      "sha1": "bb672829fde76cb163004752b86b0484bd0a7f4b",
+      "source": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/2.25/argo-2.25.jar"
+    },
+    "guava-12.0.1": {
+      "name": "com.google.guava:guava:12.0.1",
+      "filename": "guava-12.0.1.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/com/google/guava/guava/12.0.1/guava-12.0.1.jar",
+      "sha1": "b8e78b9af7bf45900e14c6f958486b6ca682195f",
+      "source": "https://maven.minecraftforge.net/com/google/guava/guava/12.0.1/guava-12.0.1.jar"
+    },
+    "asm-all-4.0": {
+      "name": "asm-all-4.0.jar",
+      "filename": "asm-all-4.0.jar",
+      "url": "https://files.prismlauncher.org/fmllibs/",
+      "download": "https://files.prismlauncher.org/fmllibs/asm-all-4.0.jar",
+      "sha1": "98308890597acb64047f7e896638e0d98753ae82",
+      "source": "https://files.prismlauncher.org/fmllibs/asm-all-4.0.jar"
+    },
+    "bcprov-jdk15on-147": {
+      "name": "org.bouncycastle:bcprov-jdk15on:1.47",
+      "filename": "bcprov-jdk15on-147.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/1.47/bcprov-jdk15on-1.47.jar",
+      "sha1": "b6f5d9926b0afbde9f4dbe3db88c5247be7794bb",
+      "source": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/1.47/bcprov-jdk15on-1.47.jar"
+    },
+    "argo-small-3.2": {
+      "name": "net.sourceforge.argo:argo:3.2-small",
+      "filename": "argo-small-3.2.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/3.2-small/argo-3.2-small.jar",
+      "sha1": "58912ea2858d168c50781f956fa5b59f0f7c6b51",
+      "source": "https://maven.minecraftforge.net/net/sourceforge/argo/argo/3.2-small/argo-3.2-small.jar"
+    },
+    "guava-14.0-rc3": {
+      "name": "com.google.guava:guava:14.0-rc3",
+      "filename": "guava-14.0-rc3.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/com/google/guava/guava/14.0-rc3/guava-14.0-rc3.jar",
+      "sha1": "931ae21fa8014c3ce686aaa621eae565fefb1a6a",
+      "source": "https://maven.minecraftforge.net/com/google/guava/guava/14.0-rc3/guava-14.0-rc3.jar"
+    },
+    "asm-all-4.1": {
+      "name": "org.ow2.asm:asm-all:4.1",
+      "filename": "asm-all-4.1.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/org/ow2/asm/asm-all/4.1/asm-all-4.1.jar",
+      "sha1": "054986e962b88d8660ae4566475658469595ef58",
+      "source": "https://maven.minecraftforge.net/org/ow2/asm/asm-all/4.1/asm-all-4.1.jar"
+    },
+    "bcprov-jdk15on-148": {
+      "name": "org.bouncycastle:bcprov-jdk15on:148",
+      "filename": "bcprov-jdk15on-148.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/148/bcprov-jdk15on-148.jar",
+      "sha1": "960dea7c9181ba0b17e8bab0c06a43f0a5f04e65",
+      "source": "https://maven.minecraftforge.net/org/bouncycastle/bcprov-jdk15on/148/bcprov-jdk15on-148.jar"
+    },
+    "scala-library": {
+      "name": "org.scala-lang:scala-library:2.10.0-custom",
+      "filename": "scala-library.jar",
+      "url": "https://maven.minecraftforge.net/",
+      "download": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.10.0-custom/scala-library-2.10.0-custom.jar",
+      "sha1": "458d046151ad179c85429ed7420ffb1eaf6ddf85",
+      "source": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.10.0-custom/scala-library-2.10.0-custom.jar"
+    },
+    "deobfuscation_data_1.5": {
+      "name": "deobfuscation_data_1.5.zip",
+      "filename": "deobfuscation_data_1.5.zip",
+      "url": "https://files.prismlauncher.org/fmllibs/",
+      "download": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.zip",
+      "sha1": "5f7c142d53776f16304c0bbe10542014abad6af8",
+      "source": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.zip"
+    },
+    "deobfuscation_data_1.5.1": {
+      "name": "deobfuscation_data_1.5.1.zip",
+      "filename": "deobfuscation_data_1.5.1.zip",
+      "url": "https://files.prismlauncher.org/fmllibs/",
+      "download": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.1.zip",
+      "sha1": "22e221a0d89516c1f721d6cab056a7e37471d0a6",
+      "source": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.1.zip"
+    },
+    "deobfuscation_data_1.5.2": {
+      "name": "deobfuscation_data_1.5.2.zip",
+      "filename": "deobfuscation_data_1.5.2.zip",
+      "url": "https://files.prismlauncher.org/fmllibs/",
+      "download": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.2.zip",
+      "sha1": "446e55cd986582c70fcf12cb27bc00114c5adfd9",
+      "source": "https://files.prismlauncher.org/fmllibs/deobfuscation_data_1.5.2.zip"
+    }
+  },
+  "minecraft": {
+    "1.3.1": ["argo-2.25", "guava-12.0.1", "asm-all-4.0"],
+    "1.3.2": ["argo-2.25", "guava-12.0.1", "asm-all-4.0"],
+    "1.4": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.1": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.2": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.3": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.4": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.5": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.6": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.4.7": ["argo-2.25", "guava-12.0.1", "asm-all-4.0", "bcprov-jdk15on-147"],
+    "1.5": ["argo-small-3.2", "guava-14.0-rc3", "asm-all-4.1", "bcprov-jdk15on-148", "deobfuscation_data_1.5", "scala-library"],
+    "1.5.1": ["argo-small-3.2", "guava-14.0-rc3", "asm-all-4.1", "bcprov-jdk15on-148", "deobfuscation_data_1.5.1", "scala-library"],
+    "1.5.2": ["argo-small-3.2", "guava-14.0-rc3", "asm-all-4.1", "bcprov-jdk15on-148", "deobfuscation_data_1.5.2", "scala-library"]
+  }
+}

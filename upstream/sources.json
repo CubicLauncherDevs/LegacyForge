@@ -1,0 +1,9 @@
+{
+  "forgeVersions": "https://files.minecraftforge.net/net/minecraftforge/forge/maven-metadata.json",
+  "forgePromotions": "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json",
+  "forgeVersionMeta": "https://files.minecraftforge.net/net/minecraftforge/forge/{version}/meta.json",
+  "minecraftManifest": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+  "forgeMaven": "https://maven.minecraftforge.net/",
+  "minecraftLibraries": "https://libraries.minecraft.net/",
+  "fmlMirror": "https://files.prismlauncher.org/fmllibs/"
+}

@@ -1,0 +1,10 @@
+{
+  "components": [
+    {
+      "index": "net.minecraftforge/index.json",
+      "name": "Forge",
+      "uid": "net.minecraftforge"
+    }
+  ],
+  "formatVersion": 1
+}
