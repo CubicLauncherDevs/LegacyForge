@@ -16,7 +16,12 @@ def main(argv: list[str] | None = None) -> int:
     generate_parser.add_argument("--meta", default="meta")
     generate_parser.add_argument("--cache", default=".cache")
     generate_parser.add_argument("--jobs", type=int, default=6)
-    generate_parser.add_argument("--only", action="append", default=[])
+    generate_parser.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        help="process selected versions for diagnostics; implies --dry-run",
+    )
     generate_parser.add_argument("--dry-run", action="store_true")
     generate_parser.add_argument("--accept-artifact-changes", action="store_true")
     generate_parser.add_argument("--accept-removals", action="store_true")
