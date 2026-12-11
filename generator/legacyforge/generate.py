@@ -37,7 +37,7 @@ def generate(args: argparse.Namespace) -> int:
     for entry in releases.values():
         if in_scope(entry["id"]):
             minecraft.version_json(entry["id"])
-    normalizer = Normalizer(minecraft, fml, cache)
+    normalizer = Normalizer(minecraft, fml, cache, sources)
 
     selected = _select(versions, args.only)
     manifests: list[tuple[ForgeVersion, dict]] = []
@@ -48,7 +48,7 @@ def generate(args: argparse.Namespace) -> int:
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as executor:
         futures = {
-            executor.submit(_process_version, version, overrides, normalizer, cache): version
+            executor.submit(_process_version, version, overrides, normalizer, cache, sources): version
             for version in selected
         }
         for future in concurrent.futures.as_completed(futures):
@@ -74,19 +74,27 @@ def generate(args: argparse.Namespace) -> int:
             manifests.append((version, manifest))
             _log(f"ok {version.maven_version} ({manifest['installMethod']})")
 
-    if removals and not args.accept_removals:
+    dry_run = args.dry_run or bool(args.only)
+    if dry_run:
         for path in removals:
-            _log(f"refusing to remove existing manifest: {path}")
-        raise IntegrityError("existing manifests would be removed; pass --accept-removals")
-    if integrity and not args.accept_artifact_changes:
+            _log(f"would remove existing manifest: {path}")
         for message in integrity:
             _log(message)
-        raise IntegrityError("registered artifact hashes changed; pass --accept-artifact-changes after review")
+    else:
+        if removals and not args.accept_removals:
+            for path in removals:
+                _log(f"refusing to remove existing manifest: {path}")
+            raise IntegrityError("existing manifests would be removed; pass --accept-removals")
+        if integrity and not args.accept_artifact_changes:
+            for message in integrity:
+                _log(message)
+            raise IntegrityError("registered artifact hashes changed; pass --accept-artifact-changes after review")
 
     global_document = index.global_index()
     component_document = index.component_index(manifests, discovered, promotions)
-    if args.dry_run:
-        _log(f"dry run: {len(manifests)} manifests, {len(discovered)} discovered")
+    if dry_run:
+        label = "diagnostic mode (--only)" if args.only and not args.dry_run else "dry run"
+        _log(f"{label}: {len(manifests)} manifests, {len(discovered)} discovered; nothing written")
         return 0
 
     changed = 0
@@ -118,12 +126,13 @@ def _process_version(
     overrides: Overrides,
     normalizer: Normalizer,
     cache: net.Cache,
+    sources: Sources,
 ) -> tuple[dict | None, str | None, str | None]:
     effective = overrides.effective_minecraft(version.maven_version, version.minecraft)
     if effective != version.minecraft:
         version = dataclasses.replace(version, minecraft=effective)
     try:
-        artifacts = ForgeArtifacts(version, cache)
+        artifacts = ForgeArtifacts(version, cache, sources)
         manifest = normalizer.build(version, artifacts)
         manifest = overrides.apply(manifest)
         return manifest, None, None
@@ -179,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--meta", default="meta")
     parser.add_argument("--cache", default=".cache")
     parser.add_argument("--jobs", type=int, default=6)
-    parser.add_argument("--only", action="append", default=[])
+    parser.add_argument("--only", action="append", default=[], help="process selected versions; implies --dry-run")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--accept-artifact-changes", action="store_true")
     parser.add_argument("--accept-removals", action="store_true")

@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 
-from legacyforge.forge import artifact_url, in_scope, parse_version
+from legacyforge.forge import artifact_url, in_scope, library_base, parse_version
 from legacyforge.maven import parse_coordinate
 from legacyforge.minecraft import compare_versions
 
@@ -37,6 +37,23 @@ class ForgeVersionTests(unittest.TestCase):
         self.assertEqual(
             artifact_url(version, "installer", "jar"),
             "https://maven.minecraftforge.net/net/minecraftforge/forge/1.6.4-9.11.1.965/forge-1.6.4-9.11.1.965-installer.jar",
+        )
+
+    def test_artifact_url_honours_configured_root(self):
+        version = parse_version("1.6.4-9.11.1.965")
+        self.assertEqual(
+            artifact_url(version, "universal", "zip", "https://mirror.example/"),
+            "https://mirror.example/net/minecraftforge/forge/1.6.4-9.11.1.965/forge-1.6.4-9.11.1.965-universal.zip",
+        )
+
+    def test_library_base_honours_configured_roots(self):
+        self.assertEqual(
+            library_base("com.google.guava", maven_root="https://m/", libraries_root="https://l/"),
+            "https://m/",
+        )
+        self.assertEqual(
+            library_base("net.minecraft", maven_root="https://m/", libraries_root="https://l/"),
+            "https://l/",
         )
 
 

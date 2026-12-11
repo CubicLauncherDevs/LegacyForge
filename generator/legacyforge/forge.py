@@ -58,8 +58,8 @@ def _version_tuple(value: str) -> tuple:
     return tuple(int(part) for part in value.split("."))
 
 
-def maven_dir(version: ForgeVersion) -> str:
-    return f"{MAVEN_ROOT}/{FORGE_GROUP.replace('.', '/')}/{FORGE_ARTIFACT}/{version.maven_version}"
+def maven_dir(version: ForgeVersion, root: str = MAVEN_ROOT) -> str:
+    return f"{_root(root)}/{FORGE_GROUP.replace('.', '/')}/{FORGE_ARTIFACT}/{version.maven_version}"
 
 
 def artifact_filename(version: ForgeVersion, classifier: str, extension: str) -> str:
@@ -69,12 +69,24 @@ def artifact_filename(version: ForgeVersion, classifier: str, extension: str) ->
     return f"{name}.{extension}"
 
 
-def artifact_url(version: ForgeVersion, classifier: str, extension: str) -> str:
-    return f"{maven_dir(version)}/{artifact_filename(version, classifier, extension)}"
+def artifact_url(
+    version: ForgeVersion, classifier: str, extension: str, root: str = MAVEN_ROOT
+) -> str:
+    return f"{maven_dir(version, root)}/{artifact_filename(version, classifier, extension)}"
 
 
-def library_base(group: str) -> str:
+def library_base(
+    group: str, *, maven_root: str = MAVEN_ROOT, libraries_root: str = LIBRARIES_ROOT
+) -> str:
     if group in ("net.minecraft", "net.java", "org.lwjgl.lwjgl", "net.sf.jopt-simple", "com.paulscode", "lzma"):
-        return f"{LIBRARIES_ROOT}/"
-    return f"{MAVEN_ROOT}/"
+        return _slash(libraries_root)
+    return _slash(maven_root)
+
+
+def _root(value: str) -> str:
+    return value.rstrip("/")
+
+
+def _slash(value: str) -> str:
+    return f"{_root(value)}/"
 

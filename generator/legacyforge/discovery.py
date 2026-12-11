@@ -11,11 +11,26 @@ class Sources:
     forge_versions: str
     forge_promotions: str
     minecraft_manifest: str
+    forge_version_meta: str
+    forge_maven: str
+    minecraft_libraries: str
+    fml_mirror: str
 
     @classmethod
     def load(cls, path: Path) -> "Sources":
         data = json.loads(path.read_text(encoding="utf-8"))
-        return cls(data["forgeVersions"], data["forgePromotions"], data["minecraftManifest"])
+        return cls(
+            forge_versions=data["forgeVersions"],
+            forge_promotions=data["forgePromotions"],
+            minecraft_manifest=data["minecraftManifest"],
+            forge_version_meta=data.get(
+                "forgeVersionMeta",
+                "https://files.minecraftforge.net/net/minecraftforge/forge/{version}/meta.json",
+            ),
+            forge_maven=data.get("forgeMaven", "https://maven.minecraftforge.net/"),
+            minecraft_libraries=data.get("minecraftLibraries", "https://libraries.minecraft.net/"),
+            fml_mirror=data.get("fmlMirror", "https://files.prismlauncher.org/fmllibs/"),
+        )
 
 
 def discover_forge_versions(cache: net.Cache, sources: Sources) -> list[ForgeVersion]:

@@ -3,7 +3,8 @@ import re
 from dataclasses import dataclass
 
 from . import net
-from .forge import ForgeVersion, artifact_url
+from .discovery import Sources
+from .forge import MAVEN_ROOT, ForgeVersion, artifact_url
 from .remotezip import RemoteZip
 
 INSTALL_PROFILE = "install_profile.json"
@@ -24,10 +25,11 @@ class Artifact:
     sha1: str | None
     size: int | None
     sha256: str | None = None
+    maven_root: str = MAVEN_ROOT
 
     @property
     def url(self) -> str:
-        return artifact_url(self.version, self.classifier, self.extension)
+        return artifact_url(self.version, self.classifier, self.extension, self.maven_root)
 
     @property
     def name(self) -> str:
@@ -38,7 +40,7 @@ class Artifact:
     def as_dict(self) -> dict:
         result = {
             "name": self.name,
-            "url": "https://maven.minecraftforge.net/",
+            "url": _with_slash(self.maven_root),
             "download": self.url,
             "sha1": self.sha1,
         }
@@ -50,15 +52,17 @@ class Artifact:
 
 
 class ForgeArtifacts:
-    def __init__(self, version: ForgeVersion, cache: net.Cache):
+    def __init__(self, version: ForgeVersion, cache: net.Cache, sources: Sources):
         self.version = version
         self.cache = cache
+        self.sources = sources
+        self.maven_root = sources.forge_maven
         self.classifiers = self._load_classifiers()
-        self._archives: dict[tuple[str, str], RemoteZip] = {}
+        self._archives: dict[tuple[str, str, str | None], RemoteZip] = {}
         self._sidecars: dict[tuple[str, str], str | None] = {}
 
     def _load_classifiers(self) -> dict[str, set[str]]:
-        url = f"https://files.minecraftforge.net/net/minecraftforge/forge/{self.version.maven_version}/meta.json"
+        url = self.sources.forge_version_meta.format(version=self.version.maven_version)
         try:
             document = self.cache.get_json(url, refresh=True)
         except net.DownloadNotFound:
@@ -86,9 +90,9 @@ class ForgeArtifacts:
         return None
 
     def archive(self, artifact: Artifact) -> RemoteZip:
-        key = (artifact.classifier, artifact.extension)
+        key = (artifact.classifier, artifact.extension, artifact.sha1)
         if key not in self._archives:
-            self._archives[key] = RemoteZip(artifact.url, self.cache)
+            self._archives[key] = RemoteZip(artifact.url, self.cache, key=artifact.sha1)
         return self._archives[key]
 
     def install_profile(self) -> dict | None:
@@ -106,19 +110,28 @@ class ForgeArtifacts:
     def _artifact(self, classifier: str, extension: str) -> Artifact:
         key = (classifier, extension)
         if key not in self._sidecars:
-            sidecar_url = artifact_url(self.version, classifier, extension) + ".sha1"
+            sidecar_url = artifact_url(self.version, classifier, extension, self.maven_root) + ".sha1"
             text = self.cache.try_get_text(sidecar_url, refresh=True)
             if text is None:
                 self._sidecars[key] = None
             else:
                 value = text.strip().split()[0].lower()
                 self._sidecars[key] = value if _SHA1.match(value) else None
-        artifact = Artifact(self.version, classifier, extension, self._sidecars[key], None)
+        artifact = Artifact(
+            self.version, classifier, extension, self._sidecars[key], None, maven_root=self.maven_root
+        )
         if artifact.sha1 is None:
             try:
-                data = self.cache.get(artifact.url)
+                data = self.cache.get(artifact.url, refresh=True)
             except net.DownloadError:
-                return Artifact(artifact.version, artifact.classifier, artifact.extension, None, self._size(artifact))
+                return Artifact(
+                    artifact.version,
+                    artifact.classifier,
+                    artifact.extension,
+                    None,
+                    self._size(artifact),
+                    maven_root=self.maven_root,
+                )
             return Artifact(
                 artifact.version,
                 artifact.classifier,
@@ -126,8 +139,16 @@ class ForgeArtifacts:
                 net.sha1(data),
                 len(data),
                 net.sha256(data),
+                self.maven_root,
             )
-        return Artifact(artifact.version, artifact.classifier, artifact.extension, artifact.sha1, self._size(artifact))
+        return Artifact(
+            artifact.version,
+            artifact.classifier,
+            artifact.extension,
+            artifact.sha1,
+            self._size(artifact),
+            maven_root=self.maven_root,
+        )
 
     def _size(self, artifact: Artifact) -> int | None:
         try:
@@ -137,3 +158,7 @@ class ForgeArtifacts:
                 return net.content_length(artifact.url)
             except net.DownloadError:
                 return None
+
+
+def _with_slash(value: str) -> str:
+    return f"{value.rstrip('/')}/"

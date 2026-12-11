@@ -3,6 +3,7 @@ import re
 
 from . import net
 from .artifacts import Artifact, ForgeArtifacts
+from .discovery import Sources
 from .fml import FmlCatalogue, FmlError
 from .forge import COMPONENT_UID, ForgeVersion, library_base
 from .maven import parse_coordinate
@@ -26,10 +27,11 @@ class UnavailableMetadata(MetadataError):
 
 
 class Normalizer:
-    def __init__(self, minecraft: MinecraftSource, fml: FmlCatalogue, cache: net.Cache):
+    def __init__(self, minecraft: MinecraftSource, fml: FmlCatalogue, cache: net.Cache, sources: Sources):
         self.minecraft = minecraft
         self.fml = fml
         self.cache = cache
+        self.sources = sources
 
     def build(self, version: ForgeVersion, artifacts: ForgeArtifacts) -> dict:
         installer = artifacts.installer()
@@ -37,6 +39,10 @@ class Normalizer:
         main = artifacts.main_candidate()
         if main is None:
             raise UnavailableMetadata("no universal or client artifact is available")
+        if main.sha1 is None:
+            raise IncompleteMetadata("main Forge artifact has no verifiable SHA-1 checksum")
+        if installer is not None and installer.sha1 is None:
+            raise IncompleteMetadata("installer artifact has no verifiable SHA-1 checksum")
 
         if installer and profile and main.extension == "jar":
             method = "installer"
@@ -154,7 +160,11 @@ class Normalizer:
     def _library(self, coordinate, entry: dict) -> dict:
         base = entry.get("url")
         if not base:
-            base = library_base(coordinate.group)
+            base = library_base(
+                coordinate.group,
+                maven_root=self.sources.forge_maven,
+                libraries_root=self.sources.minecraft_libraries,
+            )
         base = _https(base)
         if not base.endswith("/"):
             base += "/"
@@ -201,7 +211,7 @@ class Normalizer:
         sources = [
             {
                 "kind": "upstream",
-                "url": f"https://files.minecraftforge.net/net/minecraftforge/forge/{version.maven_version}/meta.json",
+                "url": self.sources.forge_version_meta.format(version=version.maven_version),
             },
             {"kind": "upstream", "url": main.url},
         ]
